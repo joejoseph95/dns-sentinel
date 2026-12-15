@@ -58,6 +58,9 @@ def main():
     last = meta.get("last", time.time() - 3600)
     seen = set(db.execute("SELECT client, domain FROM seen"))
     det = Detector(seen, learn_until, allow)
+    query = "SELECT kind, client, domain, MAX(time) FROM alerts GROUP BY kind, client, domain"
+    for kind, client, domain, when in db.execute(query):
+        det.last_alert[(kind, client, domain)] = when
 
     while True:
         try:
