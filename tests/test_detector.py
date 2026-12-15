@@ -28,6 +28,11 @@ class DetectorTests(unittest.TestCase):
         for t in [0, 25, 200, 230, 900, 940, 2000, 2030, 3000, 3900]:
             irregular |= kinds(d.process(t, "pc", "www.news.test"))
         self.assertEqual((regular, irregular), ({"beaconing"}, set()))
+    def test_beacon_alerts_only_once(self):
+        d, alerts = Detector(set(), 1e12), []
+        for i in range(200):  # over 3 hours, one lookup a minute
+            alerts += d.process(i * 60, "pc", "c2.bad.test")
+        self.assertEqual(len(alerts), 1)
 
 
 if __name__ == "__main__":

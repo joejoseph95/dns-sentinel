@@ -67,7 +67,8 @@ class Detector:
 
     def _alert(self, alerts, kind, t, client, domain, detail):
         key = (kind, client, domain)
-        if t - self.last_alert.get(key, float("-inf")) >= 3600:
+        repeat_beacon = kind == "beaconing" and key in self.last_alert
+        if t - self.last_alert.get(key, float("-inf")) >= 3600 and not repeat_beacon:
             self.last_alert[key] = t
             alerts.append({"time": t, "kind": kind, "client": client,
                            "domain": domain, "detail": detail})
