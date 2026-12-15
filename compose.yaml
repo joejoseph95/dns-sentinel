@@ -1,0 +1,12 @@
+services:
+  dns-sentinel:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - sentinel-data:/app/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  sentinel-data:
