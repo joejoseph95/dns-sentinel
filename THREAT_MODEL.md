@@ -1,3 +1,12 @@
+# Threat Model
+
+## What I'm protecting
+Saved passwords, DNS history, admin logins and the Pi itself.
+
+## Scope
+Covers infrastructure and security services. Other self-hosted apps are
+out of scope for this document.
+
 ## Exposure (before and after)
 
 | Service | Internet before | Internet after | LAN / Tailscale |
@@ -6,13 +15,12 @@
 | Portainer | Public | Disabled | Yes |
 | Uptime Kuma | Public | Disabled | Yes |
 | Beszel | Public | Disabled | Yes |
-| Media service | Public | Public | Yes |
 | Vaultwarden | Public | Public | Yes |
 
-**Result:** public services reduced from 6 to 2, with no admin panels
-behind a public proxy host.
+**Result:** all admin and monitoring panels removed from public access.
 
-**Remaining:** ports 80 and 443 are still forwarded for the two public services.
+**Remaining:** ports 80 and 443 are still forwarded.
+
 
 ## Threats
 | What could happen | Likelihood | Impact | Current defense | Next fix |
