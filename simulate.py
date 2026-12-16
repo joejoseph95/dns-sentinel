@@ -23,15 +23,17 @@ def rand(n):
 
 if __name__ == "__main__":
     server, mode = sys.argv[1], sys.argv[2]
+    run = rand(6)
     if mode == "new":
+
         query(server, f"www.{rand(8)}.test")
     elif mode == "tunnel":
         for _ in range(15):
-            query(server, f"{rand(40)}.tunnel-lab.test")
+            query(server, f"{rand(40)}.tunnel-{run}.test")
             time.sleep(1)
     elif mode == "beacon":
         for _ in range(10):
-            query(server, "c2.beacon-lab.test")
+            query(server, f"c2.beacon-{run}.test")
             time.sleep(60)
     else:
         sys.exit(__doc__)
